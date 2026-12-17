@@ -105,3 +105,56 @@ button:hover {
     gap: 15px;
   }
 }
+
+.eligibility-section {
+  margin-top: 25px;
+  padding: 25px;
+}
+
+.eligibility-section h2 {
+  margin-bottom: 10px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.form-group input,
+.form-group select {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.eligibility-section button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.eligibility-section button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.result {
+  margin-top: 25px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.result-note {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.error-message {
+  color: #c62828;
+  margin-top: 15px;
+}

@@ -1,74 +1,77 @@
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/common/ProtectedRoute";
 
-import { useState } from "react";
-import { Users, Brain, ShieldCheck, Activity } from "lucide-react";
-import "./App.css";
+import LandingPage from "./pages/LandingPage";
+import CitizenLogin from "./pages/CitizenLogin";
+import OfficerLogin from "./pages/OfficerLogin";
+import CitizenPortal from "./pages/CitizenPortal";
+import EligibilityPage from "./pages/EligibilityPage";
+import OfficerPortal from "./pages/OfficerPortal";
+import NotFound from "./pages/NotFound";
+
+import CitizenDashboard from "./components/citizen/CitizenDashboard";
+import EligibilityResult from "./components/citizen/EligibilityResult";
+import ApplicationList from "./components/citizen/ApplicationList";
+import Notifications from "./components/citizen/Notifications";
+
+import OfficerDashboard from "./components/officer/OfficerDashboard";
+import ApplicantDetails from "./components/officer/ApplicantDetails";
 
 function App() {
-  const [status, setStatus] = useState("Checking...");
-
-  const checkBackend = async () => {
-    try {
-      const response = await fetch("http://localhost:5000/api/health");
-      const data = await response.json();
-
-      setStatus(data.success ? "Connected" : "Connection failed");
-    } catch (error) {
-      setStatus("Backend unavailable");
-    }
-  };
-
   return (
-    <div className="app">
-      <header className="header">
-        <div>
-          <h1>WelfareWatch</h1>
-          <p>Government Scheme Gap Detector</p>
-        </div>
-        <span className="system-status">
-          <Activity size={16} />
-          Development Mode
-        </span>
-      </header>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          {/* Public Routes */}
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/citizen/login" element={<CitizenLogin />} />
+          <Route path="/officer/login" element={<OfficerLogin />} />
 
-      <main className="dashboard">
-        <section className="welcome">
-          <h2>Welfare Inclusion Dashboard</h2>
-          <p>
-            Identify potentially eligible citizens who may have
-            been overlooked by welfare schemes.
-          </p>
-        </section>
+          {/* Citizen Portal Routes */}
+          <Route
+            path="/citizen"
+            element={
+              <ProtectedRoute allowedRole="citizen">
+                <CitizenPortal />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<Navigate to="dashboard" replace />} />
+            <Route path="dashboard" element={<CitizenDashboard />} />
+            <Route path="screener" element={<EligibilityPage />} />
+            <Route path="result" element={<EligibilityResult />} />
+            <Route path="result/:id" element={<EligibilityResult />} />
+            <Route path="applications" element={<ApplicationList />} />
+            <Route path="notifications" element={<Notifications />} />
+          </Route>
 
-        <section className="stats">
-          <div className="stat-card">
-            <Users />
-            <h3>Citizens</h3>
-            <p>0</p>
-          </div>
+          {/* Officer Portal Routes */}
+          <Route
+            path="/officer"
+            element={
+              <ProtectedRoute allowedRole="officer">
+                <OfficerPortal />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<Navigate to="dashboard" replace />} />
+            <Route path="dashboard" element={<OfficerDashboard />} />
+            <Route
+              path="applications"
+              element={<OfficerDashboard managementMode />}
+            />
+            <Route path="applicants/:id" element={<ApplicantDetails />} />
+            <Route
+              path="verify/:id"
+              element={<ApplicantDetails verificationFocus />}
+            />
+          </Route>
 
-          <div className="stat-card">
-            <Brain />
-            <h3>AI Recommendations</h3>
-            <p>0</p>
-          </div>
-
-          <div className="stat-card">
-            <ShieldCheck />
-            <h3>Verified Cases</h3>
-            <p>0</p>
-          </div>
-        </section>
-
-        <section className="connection">
-          <h3>Backend Connection</h3>
-          <p>Status: {status}</p>
-
-          <button onClick={checkBackend}>
-            Test Backend Connection
-          </button>
-        </section>
-      </main>
-    </div>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 

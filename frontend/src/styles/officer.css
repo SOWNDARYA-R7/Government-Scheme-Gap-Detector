@@ -1,0 +1,424 @@
+/* Officer Dashboard KPI Cards, Table & Verification Workspace */
+.officer-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.officer-stat-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--color-red-600);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.officer-stat-card.yellow-accent {
+  border-top-color: var(--color-yellow-700);
+  background-color: var(--bg-subtle);
+}
+
+.officer-stat-card.green-accent {
+  border-top-color: var(--color-green-700);
+}
+
+.officer-stat-card.blue-accent {
+  border-top-color: var(--color-blue-700);
+}
+
+.officer-stat-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.officer-stat-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.officer-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-tab {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.filter-tab:hover {
+  background-color: var(--color-yellow-50);
+}
+
+.filter-tab.active {
+  background-color: var(--color-red-700);
+  color: #ffffff;
+  border-color: var(--color-red-700);
+}
+
+.search-input-wrap {
+  min-width: 260px;
+  flex: 0 1 340px;
+}
+
+/* Responsive Table Wrapper */
+.table-scroll-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 820px;
+  text-align: left;
+}
+
+.data-table th {
+  background-color: var(--color-yellow-50);
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--border-warm);
+}
+
+.data-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.925rem;
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+  background-color: #fffdf8;
+}
+
+.mobile-card-list {
+  display: none;
+}
+
+/* Officer Verification Page Container & Balanced Grid */
+.officer-verification-page {
+  width: 100%;
+}
+
+.details-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.details-layout > .card,
+.details-layout > .details-span-full > .card {
+  height: 100%;
+}
+
+.details-span-full {
+  grid-column: 1 / -1;
+}
+
+.ml-assessment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.info-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.info-kv-item {
+  background-color: #f9fafb;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.info-kv-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.info-kv-value {
+  display: block;
+  font-size: 0.975rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+/* Plain-Language Officer SHAP Explanation */
+.shap-plain-wrapper {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.shap-summary-banner {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-warm);
+  background-color: var(--bg-subtle);
+}
+
+.shap-summary-banner.barrier {
+  border-left: 4px solid var(--color-red-700);
+  background-color: #fffafa;
+}
+
+.shap-summary-banner.received {
+  border-left: 4px solid var(--color-green-700);
+  background-color: #f8fcf9;
+}
+
+.shap-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.shap-sections-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.shap-group-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+}
+
+.shap-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.shap-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shap-factor-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: #fafafa;
+}
+
+.shap-factor-card.barrier {
+  border-left: 3px solid var(--color-red-600);
+  background-color: #fff9f8;
+}
+
+.shap-factor-card.received {
+  border-left: 3px solid var(--color-green-700);
+  background-color: #f7fbf8;
+}
+
+.shap-factor-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.shap-factor-name {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.shap-factor-actual {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.shap-influence-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.shap-influence-pill.high {
+  background-color: var(--color-yellow-100);
+  color: var(--color-yellow-900);
+  border-color: var(--color-yellow-300);
+}
+
+.shap-influence-pill.moderate {
+  background-color: var(--color-blue-50);
+  color: var(--color-blue-700);
+  border-color: var(--color-blue-200);
+}
+
+.shap-influence-pill.low {
+  background-color: #f3f4f6;
+  color: var(--text-secondary);
+  border-color: #d1d5db;
+}
+
+.shap-factor-explain {
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.shap-question-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.shap-checklist-panel {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-warm);
+  background-color: var(--bg-subtle);
+}
+
+.shap-checklist-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 20px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.shap-tech-details {
+  border-top: 1px solid var(--border-color);
+  padding-top: 12px;
+}
+
+.shap-tech-body {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background-color: #f9fafb;
+  border: 1px solid var(--border-color);
+}
+
+.verification-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+@media (max-width: 1120px) {
+  .officer-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ml-assessment-grid,
+  .shap-checklist-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .details-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .shap-sections-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .officer-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ml-assessment-grid,
+  .shap-checklist-list {
+    grid-template-columns: 1fr;
+  }
+
+  .table-scroll-container {
+    display: none;
+  }
+
+  .mobile-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mobile-applicant-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .info-kv-grid {
+    grid-template-columns: 1fr;
+  }
+}

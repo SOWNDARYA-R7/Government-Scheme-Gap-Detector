@@ -1,10 +1,124 @@
-node_modules
-.env
-# =========================
-# Python
-# =========================
+# =================================
+# NODE.JS
+# =================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+dist/
+build/
+coverage/
+.npm/
+
+# =================================
+# PYTHON VIRTUAL ENVIRONMENTS
+# =================================
+.venv/
 venv/
+**/.venv/
+**/venv/
+env/
+ENV/
+
+# =================================
+# PYTHON CACHE
+# =================================
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# =================================
+# ENVIRONMENT VARIABLES / SECRETS
+# =================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+secrets/
+credentials.json
+service-account*.json
+
+# =================================
+# DATASETS - LASI
+# =================================
+*.sav
+ml-service/dataset/raw/
+ml-service/dataset/interim/
+ml-service/dataset/processed/
+
+# =================================
+# MODEL OUTPUTS
+# =================================
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.keras
+*.onnx
+ml-service/models/
+ml-service/artifacts/
+
+# =================================
+# JUPYTER
+# =================================
+.ipynb_checkpoints/
+
+# =================================
+# DATABASE / LOCAL DATA
+# =================================
+*.sqlite
+*.sqlite3
+*.db
+mongodb-data/
+data/db/
+
+# =================================
+# UPLOADS
+# =================================
+uploads/
+storage/
+*.zip
+
+# =================================
+# IDE AND SYSTEM FILES
+# =================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# =================================
+# LOGS
+# =================================
+*.log
+logs/
+
+# =================================
+# TEMPORARY FILES
+# =================================
+*.tmp
+*.bak
+*.old
+temp/
+tmp/
+
+# =================================
+# TEST OUTPUTS
+# =================================
+test-results/
+playwright-report/
+.nyc_output/
+
+# =================================
+# OS / EDITOR
+# =================================
+desktop.ini
