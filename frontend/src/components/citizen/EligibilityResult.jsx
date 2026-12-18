@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useLocation, Link } from "react-router-dom";
-import { CheckCircle2, AlertTriangle, ArrowLeft } from "lucide-react";
+import { CheckCircle2, AlertTriangle, ArrowLeft, HelpCircle } from "lucide-react";
 import { getRecommendationById, getRecommendations } from "../../services/api";
 import { useAuth } from "../../context/useAuth";
 import StatusBadge from "../common/StatusBadge";
@@ -14,6 +14,38 @@ const CHECK_LABELS = {
   familySupport: "No Supporting Adult Relative Criterion",
   bplOrAssetLimit: "BPL / State Asset Threshold Criterion"
 };
+
+const CITIZEN_VERIFICATION_CHECKLIST = [
+  {
+    title: "Living Arrangement",
+    question:
+      "Are adult children or household members actually providing financial support?"
+  },
+  {
+    title: "Applicant Age",
+    question: "Verify the citizen's date of birth and official age proof document."
+  },
+  {
+    title: "Monthly Consumption Expenditure",
+    question:
+      "Confirm the reported monthly household expenditure and whether the household holds an official BPL or Ration card."
+  },
+  {
+    title: "Current Employment",
+    question:
+      "Confirm whether the citizen is currently employed or earning regular wages."
+  },
+  {
+    title: "Residence Area",
+    question:
+      "Verify permanent residence details (village/panchayat or rural address)."
+  },
+  {
+    title: "Lifetime Work History",
+    question:
+      "Confirm past employment history and current sources of livelihood."
+  }
+];
 
 function getSimpleGapSummary(gapStatus) {
   switch (gapStatus) {
@@ -242,7 +274,7 @@ export default function EligibilityResult() {
         </article>
       </section>
 
-      {/* Two-Column Citizen Result Layout */}
+      {/* Main Two-Column Section: Left = Eligibility Explanation, Right = Application Status & Next Steps */}
       <div className="result-split-grid">
         {/* Rule-Based Eligibility Explanation */}
         <section className="card" aria-labelledby="rule-screening-heading">
@@ -360,6 +392,34 @@ export default function EligibilityResult() {
           </div>
         </section>
       </div>
+
+      {/* Officer Verification Checklist (Suggested Questions) */}
+      <section
+        className="card"
+        style={{ marginTop: "20px", backgroundColor: "var(--bg-subtle)", borderColor: "var(--border-warm)" }}
+        aria-labelledby="citizen-verification-checklist-heading"
+      >
+        <div className="card-header" style={{ marginBottom: "14px" }}>
+          <div>
+            <h2 id="citizen-verification-checklist-heading" className="card-title">
+              Officer Verification Checklist (Suggested Questions)
+            </h2>
+            <p className="card-subtitle">
+              Practical field-verification prompts corresponding to the model inputs. These are verification suggestions only, not assumptions or confirmed barriers.
+            </p>
+          </div>
+          <HelpCircle size={22} color="var(--color-red-700)" aria-hidden="true" />
+        </div>
+
+        <div className="citizen-checklist-grid">
+          {CITIZEN_VERIFICATION_CHECKLIST.map((item) => (
+            <article className="citizen-checklist-card" key={item.title}>
+              <h3 className="citizen-checklist-title">{item.title}</h3>
+              <p className="citizen-checklist-text">{item.question}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
       {/* Submitted Administrative Details */}
       {adminInfo && (adminInfo.hasPreviouslyApplied || adminInfo.reportedDifficulty) && (

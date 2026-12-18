@@ -126,6 +126,34 @@
   gap: 14px;
 }
 
+.citizen-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.citizen-checklist-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--color-red-700);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+
+.citizen-checklist-title {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.citizen-checklist-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
 /* Result Comparison Grid */
 .result-split-grid {
   display: grid;
@@ -201,7 +229,8 @@
 
 @media (max-width: 1024px) {
   .citizen-summary-grid,
-  .citizen-admin-grid {
+  .citizen-admin-grid,
+  .citizen-checklist-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -223,6 +252,7 @@
 @media (max-width: 640px) {
   .citizen-summary-grid,
   .citizen-admin-grid,
+  .citizen-checklist-grid,
   .citizen-action-grid {
     grid-template-columns: 1fr;
   }

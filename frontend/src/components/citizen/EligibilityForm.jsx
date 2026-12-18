@@ -3,7 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { AlertTriangle, ShieldAlert, Send } from "lucide-react";
 import {
   registerCitizen,
-  analyzeAndSaveRecommendation
+  analyzeAndSaveRecommendation,
+  predictAdministrativeBarrier,
+  explainAdministrativeBarrier
 } from "../../services/api";
 import { useAuth } from "../../context/useAuth";
 
@@ -36,8 +38,12 @@ function computeAgeFromDob(dobString) {
 
 export default function EligibilityForm() {
   const navigate = useNavigate();
-  const { registerOwnedApplication, saveApplicationMeta } =
-    useAuth();
+  const {
+    registerOwnedApplication,
+    saveMlSnapshot,
+    saveShapSnapshot,
+    saveApplicationMeta
+  } = useAuth();
 
   const [preferredScheme, setPreferredScheme] = useState("IGNOAPS");
   const [relationship, setRelationship] = useState("self");
@@ -220,6 +226,46 @@ export default function EligibilityForm() {
 
       registerOwnedApplication(savedRecommendation._id);
 
+      // Step 3: ML Administrative-Barrier Risk Prediction & SHAP Explanation (for seniors 60-120)
+      const mlInput = {
+        age: Number(age),
+        mpce_amount: Number(mpceAmount),
+        living_arrangements: livingArrangements,
+        residence,
+        we001,
+        we004
+      };
+
+      let mlOutcome = null;
+      let shapOutcome = null;
+      let mlNote = "";
+      if (Number(age) >= 60 && Number(age) <= 120) {
+        try {
+          mlOutcome = await predictAdministrativeBarrier({
+            ...mlInput,
+            recommendationId: savedRecommendation._id
+          });
+          saveMlSnapshot(savedRecommendation._id, mlOutcome, mlInput);
+
+          try {
+            shapOutcome = await explainAdministrativeBarrier({
+              ...mlInput,
+              recommendationId: savedRecommendation._id
+            });
+            saveShapSnapshot(savedRecommendation._id, shapOutcome);
+          } catch {
+            // SHAP explanation can still be loaded on result view
+          }
+        } catch (mlErr) {
+          mlNote =
+            mlErr.message ||
+            "ML barrier risk service is currently unavailable; rule-based screening was saved.";
+        }
+      } else {
+        mlNote =
+          "The LASI ML administrative-barrier model applies only to senior citizens aged 60–120.";
+      }
+
       saveApplicationMeta(savedRecommendation._id, {
         relationship,
         helperName: helperName.trim(),
@@ -227,13 +273,18 @@ export default function EligibilityForm() {
         mobileLast4: mobileNumber ? mobileNumber.slice(-4) : "",
         residenceLabel: residence === "1.0" ? "Rural" : "Urban",
         district: district.trim(),
-        state: state.trim()
+        state: state.trim(),
+        mlInput,
+        mlNote
       });
 
       navigate(`/citizen/result/${savedRecommendation._id}`, {
         state: {
           recommendation: savedRecommendation,
-          citizen: savedCitizen
+          citizen: savedCitizen,
+          mlResult: mlOutcome,
+          shapResult: shapOutcome,
+          mlNote
         }
       });
     } catch (err) {
